@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead Signal</title>
+<meta name="description" content="Pre-program a Mars rover with up to 10 commands and guide it to a dead communications tower.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+<!-- Tokens first (generated from tokens/tokens.json), then components -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<!-- 3D canvas -->
+<div id="canvas-container"></div>
+
+<!-- CONTAINER: Sidebar (left side, full height) -->
+<aside class="panel sidebar" id="sidebar">
+
+  <!-- SECTION: Header -->
+  <section class="sidebar-section" id="header-section">
+    <h1>DEAD SIGNAL</h1>
+    <p class="level-label" id="level-label">Level 1 of 2</p>
+    <p class="subtitle">Queue up to 10 movement commands, then execute the batch to guide the rover to the tower.</p>
+    <button id="btn-levels" class="btn btn-secondary">☰ Levels</button>
+  </section>
+
+  <!-- SECTION: Command queue (fills leftover height) -->
+  <section class="sidebar-section sidebar-section-grow" id="queue-section">
+    <h3 class="panel-title" id="queue-title">Command Queue (0/10)</h3>
+    <ol id="queue-list"></ol>
+  </section>
+
+  <!-- SECTION: View -->
+  <section class="sidebar-section" id="view-section">
+    <h3 class="panel-title">View</h3>
+    <p class="hint">🖱️ Click + drag to rotate</p>
+    <button id="btn-reset-view" class="btn btn-secondary">Reset View</button>
+  </section>
+
+  <!-- SECTION: Controls -->
+  <section class="sidebar-section" id="controls-section">
+    <h3 class="panel-title">Program Rover</h3>
+    <div id="button-grid">
+      <button id="btn-left" class="btn btn-secondary">↺ Turn Left</button>
+      <button id="btn-right" class="btn btn-secondary">↻ Turn Right</button>
+      <button id="btn-forward" class="btn btn-secondary span-full">↑ Move Forward</button>
+      <button id="btn-execute" class="btn btn-primary span-full">▶ Execute</button>
+      <button id="btn-clear" class="btn btn-secondary">Clear Queue</button>
+      <button id="btn-reset" class="btn btn-secondary">Reset Rover</button>
+    </div>
+  </section>
+
+</aside>
+
+<!-- CONTAINER: Toast -->
+<div id="toast" class="panel panel-no-corners toast"></div>
+
+<!-- CONTAINER: Success modal -->
+<div id="success-modal" class="overlay overlay-dim">
+  <div class="panel panel-modal">
+    <h2 id="modal-title">📡 Signal Restored</h2>
+    <p>The rover has successfully reached the transmission tower.</p>
+    <div class="modal-stats">Moves used: <span id="modal-moves">0</span></div>
+    <div class="modal-actions">
+      <button id="modal-levels" class="btn btn-secondary">Level Select</button>
+      <button id="modal-next" class="btn btn-primary">Next Level →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTAINER: Level select modal -->
+<div id="level-modal" class="overlay overlay-dim">
+  <div class="panel panel-modal">
+    <h2>Select a Level</h2>
+    <div class="level-list" id="level-list"></div>
+    <button id="level-close" class="btn btn-secondary">Close</button>
+  </div>
+</div>
+
+<!-- CONTAINER: Title screen -->
+<div id="title-screen" class="overlay overlay-title visible">
+  <div class="title-content">
+    <h1>DEAD SIGNAL</h1>
+    <p>
+      A critical power failure at the main communications tower has completely
+      severed the Mars network. Because orbital distance creates a severe
+      transmission delay, you must pre-program the rover by queuing up to 10
+      distinct movement commands—forward, turn left, or turn right—before
+      broadcasting the batch for execution. Carefully navigate the terrain
+      using these limited instruction blocks to guide the rover to the
+      offline tower and plug in a replacement power source to restore the
+      signal.
+    </p>
+    <button id="btn-start-game" class="btn btn-primary btn-lg">▶ Start</button>
+  </div>
+</div>
+
+<!-- Libraries (Three.js r128 + examples) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+
+<!-- App -->
+<script src="assets/js/panel-corners.js"></script>
+<script src="assets/js/game.js"></script>
+</body>
+</html>

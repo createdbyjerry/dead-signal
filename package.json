@@ -1,0 +1,14 @@
+{
+  "name": "dead-signal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dead Signal — a Mars rover programming game prototype, plus the Forge Core design system it is built on.",
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.js",
+    "check:tokens": "node scripts/build-tokens.js --check",
+    "start": "npx --yes http-server . -c-1 -p 8080 -o"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
