@@ -68,19 +68,20 @@ function buildHazardMap(lvl) {
   return map;
 }
 // --- 3D ASSETS ---
-const SUPABASE_BASE = 'https://nuqolbrnwdymehykosvm.supabase.co/storage/v1/object/public/GIS%20Rover%20Assets/';
+// Models live in this repo; path is relative to index.html, so it works locally and on GitHub Pages.
+const MODEL_BASE = 'assets/models/';
 const ASSET_SOURCES = {
-  groundTile: { url: SUPABASE_BASE + 'main%20cube.glb' },
-  hazard1: { url: SUPABASE_BASE + 'block%20cube%201.glb' },
-  hazard2: { url: SUPABASE_BASE + 'block%20cube%202.glb' },
-  hazard3: { url: SUPABASE_BASE + 'block%20cube%203.glb' },
-  rover: { url: SUPABASE_BASE + 'rover.glb' },
-  tower: { url: SUPABASE_BASE + 'tower.glb' },
-  wireForward: { url: SUPABASE_BASE + 'wire%20forward.glb' },
-  wireLeftTurn: { url: SUPABASE_BASE + 'wire%20left%20turn.glb' },
-  wireRightTurn: { url: SUPABASE_BASE + 'wire%20right%20turn.glb' },
-  brokenPowerSource: { url: SUPABASE_BASE + 'broken%20power%20source.glb' },
-  batteryContainer: { url: SUPABASE_BASE + 'battery%20container%20box.glb' },
+  groundTile: { url: MODEL_BASE + 'main-cube.glb' },
+  hazard1: { url: MODEL_BASE + 'block-cube-1.glb' },
+  hazard2: { url: MODEL_BASE + 'block-cube-2.glb' },
+  hazard3: { url: MODEL_BASE + 'block-cube-3.glb' },
+  rover: { url: MODEL_BASE + 'rover.glb' },
+  tower: { url: MODEL_BASE + 'tower.glb' },
+  wireForward: { url: MODEL_BASE + 'wire-forward.glb' },
+  wireLeftTurn: { url: MODEL_BASE + 'wire-left-turn.glb' },
+  wireRightTurn: { url: MODEL_BASE + 'wire-right-turn.glb' },
+  brokenPowerSource: { url: MODEL_BASE + 'broken-power-source.glb' },
+  batteryContainer: { url: MODEL_BASE + 'battery-container-box.glb' },
 };
 const HAZARD_MODEL_KEYS = {
   [HAZARD_TYPES.RUST]: 'hazard1',

@@ -59,6 +59,7 @@ dead-signal/
 │   │   ├── panel-corners.js   # Adds corner ornaments to every .panel (shared)
 │   │   ├── game.js            # Three.js scene + gameplay
 │   │   └── design-system.js   # Renders token tables on the design system page
+│   ├── models/                # .glb models (rover, tower, tiles, wires, power parts)
 │   └── images/
 │       ├── forge-core-button-container-edge.png   # Primary button corner piece
 │       └── forge-core-container-edge.png          # Panel corner piece
@@ -217,21 +218,21 @@ All paths in the project are relative, so the site works at a project URL (`/<re
 
 ## 3D assets
 
-The `.glb` models are hosted in a public Supabase storage bucket and loaded at runtime. The base URL is set once at the top of `assets/js/game.js`:
+The `.glb` models live in `assets/models/` and are served by GitHub Pages with the rest of the site. The base path is set once near the top of `assets/js/game.js`:
 
 ```js
-const SUPABASE_BASE = 'https://nuqolbrnwdymehykosvm.supabase.co/storage/v1/object/public/GIS%20Rover%20Assets/';
+const MODEL_BASE = 'assets/models/';
 ```
 
 | Key | File |
 |---|---|
-| `groundTile` | `main cube.glb` |
-| `hazard1` / `hazard2` / `hazard3` | `block cube 1.glb` / `2` / `3` |
+| `groundTile` | `main-cube.glb` |
+| `hazard1` / `hazard2` / `hazard3` | `block-cube-1.glb` / `2` / `3` |
 | `rover` | `rover.glb` |
 | `tower` | `tower.glb` |
-| `wireForward` / `wireLeftTurn` / `wireRightTurn` | `wire forward.glb` / `wire left turn.glb` / `wire right turn.glb` |
-| `brokenPowerSource` | `broken power source.glb` |
-| `batteryContainer` | `battery container box.glb` |
+| `wireForward` / `wireLeftTurn` / `wireRightTurn` | `wire-forward.glb` / `wire-left-turn.glb` / `wire-right-turn.glb` |
+| `brokenPowerSource` | `broken-power-source.glb` |
+| `batteryContainer` | `battery-container-box.glb` |
 
 If a model fails to load, the game logs the error and substitutes an empty group so the rest of the scene still renders.
 
