@@ -2,13 +2,17 @@
   "name": "dead-signal",
   "version": "1.0.0",
   "private": true,
-  "description": "Dead Signal — a Mars rover programming game prototype, plus the Forge Core design system it is built on.",
+  "description": "Mars rover programming game: queue commands under a transmission delay, plus the Forge Core design system it's built on.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jerry Borunda (https://www.createdbyjerry.com)",
+  "repository": "github:createdbyjerry/dead-signal",
+  "homepage": "https://createdbyjerry.github.io/dead-signal/",
+  "engines": { "node": ">=22" },
   "scripts": {
-    "build:tokens": "node scripts/build-tokens.js",
-    "check:tokens": "node scripts/build-tokens.js --check",
-    "start": "npx --yes http-server . -c-1 -p 8080 -o"
-  },
-  "engines": {
-    "node": ">=16"
+    "start": "npx --yes http-server . -p 8080 -c-1",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
+    "tokens:watch": "node scripts/build-tokens.mjs --watch"
   }
 }

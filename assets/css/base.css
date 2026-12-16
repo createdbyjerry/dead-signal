@@ -1,0 +1,26 @@
+/* base.css
+   Reset, page defaults and type. Shared by every page.
+   Every value comes from tokens.css (generated from tokens/tokens.json). */
+
+:root { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-mono);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+button { font: inherit; }
+
+:focus-visible {
+  outline: var(--size-focus) solid var(--color-accent);
+  outline-offset: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

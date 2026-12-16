@@ -1,0 +1,140 @@
+/* app.css
+   Game layout: full-screen 3D view, the sidebar, toast position, title screen and level select.
+   Uses only var(--token) values from tokens.css. */
+
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+.canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+}
+.canvas-container canvas { display: block; }
+
+/* ---- Sidebar: left side, full height */
+.sidebar {
+  position: fixed;
+  top: var(--space-sidebar);
+  bottom: var(--space-sidebar);
+  left: var(--space-sidebar);
+  width: var(--size-sidebar);
+  z-index: var(--z-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sidebar-gap);
+  overflow-y: auto;
+}
+.sidebar-section { flex-shrink: 0; }
+.sidebar-section-grow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar .btn-block { width: 100%; }
+.btn-levels { margin-top: var(--space-10); }
+
+/* ---- Header section */
+.game-title {
+  margin: 0;
+  font-size: var(--fs-sidebar-title);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-accent);
+  text-shadow: var(--glow-accent);
+}
+.level-label {
+  margin: var(--space-6) 0 0;
+  font-size: var(--fs-small);
+  color: var(--color-accent);
+}
+.subtitle {
+  margin: var(--space-6) 0 0;
+  font-size: var(--fs-h3);
+  color: var(--color-text-dim);
+  line-height: var(--lh-snug);
+}
+
+/* ---- Command queue */
+.queue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.queue-list:empty::after {
+  content: "Empty. Add moves below.";
+  color: var(--color-text-dim);
+  font-size: var(--fs-h3);
+}
+
+/* ---- View section */
+.hint {
+  margin: 0 0 var(--space-10);
+  font-size: var(--fs-tiny);
+  color: var(--color-text-dim);
+}
+
+/* ---- Toast: top centre of the 3D view */
+.toast-floating {
+  position: fixed;
+  top: var(--space-20);
+  left: calc(var(--size-sidebar-space) + (100vw - var(--size-sidebar-space)) / 2);
+  z-index: var(--z-toast);
+  max-width: calc(100vw - var(--size-sidebar-space) - var(--space-sidebar));
+  transform: translate(-50%, -140%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--motion-base) var(--motion-ease), opacity var(--motion-base) var(--motion-ease);
+}
+.toast-floating.visible { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---- Title screen */
+.overlay-title {
+  background: radial-gradient(ellipse at center, var(--color-bg-glow) 0%, var(--color-bg) 75%);
+  transition: opacity var(--motion-slow) var(--motion-ease), visibility 0s linear var(--motion-slow);
+  overflow-y: auto;
+}
+.title-content {
+  max-width: var(--size-title);
+  width: var(--size-overlay-content);
+  margin: auto;
+  padding: var(--space-24);
+  text-align: center;
+}
+.title-content h1 {
+  margin: 0 0 var(--space-24);
+  font-size: var(--fs-display);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-accent);
+  text-shadow: var(--glow-accent);
+}
+.title-content p {
+  margin: 0 0 var(--space-32);
+  text-align: left;
+  font-size: var(--fs-body);
+  color: var(--color-text-dim);
+  line-height: var(--lh-relaxed);
+}
+
+/* ---- Level select */
+.level-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: var(--space-14) 0;
+}
+.level-modal .btn { width: 100%; }
+
+/* Small screens: token overrides live in tokens.json ("media"); only rule changes go here.
+   760px = --bp-mobile (media queries can't read variables). */
+@media (max-width: 760px) {
+  .subtitle { display: none; }
+}

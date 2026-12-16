@@ -1,0 +1,200 @@
+/* components.css
+   Forge Core components, shared by the game and the design system page.
+   Uses only var(--token) values from tokens.css. */
+
+/* ===== Buttons: two variants only, .btn-primary and .btn-secondary =====
+   Every button uses .btn + one variant. .btn-lg is the only size modifier. */
+.btn {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-btn);
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  padding: var(--space-10) var(--space-8);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Primary: the one main action in a context (Execute, Start, Next level) */
+.btn-primary {
+  background: var(--color-btn-primary-bg);
+  border-color: var(--color-btn-primary-border);
+  color: var(--color-btn-primary-text);
+  font-weight: bold;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-btn-primary-bg-hover);
+  color: var(--color-btn-primary-text-hover);
+}
+/* Corner ornaments: top-left (::before) and mirrored bottom-right (::after) */
+.btn-primary::before,
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  width: var(--size-btn-corner-w);
+  height: var(--size-btn-corner-h);
+  background-image: var(--img-btn-corner);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: top left;
+  pointer-events: none;
+}
+.btn-primary::before { top: var(--space-btn-corner); left: var(--space-btn-corner); }
+.btn-primary::after { bottom: var(--space-btn-corner); right: var(--space-btn-corner); transform: scale(-1, -1); }
+
+/* Secondary: everything else (moves, clear, reset, close) */
+.btn-secondary {
+  background: var(--color-btn-secondary-bg);
+  border-color: var(--color-btn-secondary-border);
+  color: var(--color-btn-secondary-text);
+}
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-btn-secondary-hover);
+  color: var(--color-btn-secondary-hover);
+}
+
+.btn-lg { font-size: var(--fs-btn-lg); padding: var(--space-14) var(--space-40); }
+
+/* ===== Panel: the one surface (sidebar, modal cards, toast) ===== */
+.panel {
+  position: relative;
+  background: var(--color-panel-bg);
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  padding: var(--space-panel);
+}
+.panel-title {
+  margin: 0 0 var(--space-8);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-label);
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+}
+/* Corner ornaments: four spans added to every .panel by panel-corners.js; .panel-no-corners opts out */
+.panel-corner {
+  position: absolute;
+  width: var(--size-panel-corner-w);
+  height: var(--size-panel-corner-h);
+  background-image: var(--img-panel-corner);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: top left;
+  pointer-events: none;
+}
+.panel-corner-tl { top: var(--space-panel-corner); left: var(--space-panel-corner); }
+.panel-corner-tr { top: var(--space-panel-corner); right: var(--space-panel-corner); transform: scaleX(-1); }
+.panel-corner-bl { bottom: var(--space-panel-corner); left: var(--space-panel-corner); transform: scaleY(-1); }
+.panel-corner-br { bottom: var(--space-panel-corner); right: var(--space-panel-corner); transform: scale(-1, -1); }
+
+/* ===== Queue item: one row in the command queue ===== */
+.queue-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-surface-tint);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-5) var(--space-8);
+  font-size: var(--fs-small);
+}
+.queue-item.active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: var(--glow-active);
+}
+.queue-remove {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--color-text-dim);
+  background: none;
+  border: 0;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+.queue-remove:hover { color: var(--color-text); background: var(--color-danger-hover-bg); }
+
+/* ===== Toast ===== */
+.toast {
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-toast);
+  padding: var(--space-8) var(--space-20);
+  font-size: var(--fs-small);
+  color: var(--color-accent);
+}
+.toast.error {
+  background: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  color: var(--color-text);
+}
+
+/* ===== Overlay: full-screen layer for the title screen and modals ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* visibility flips at once on show (so focus can move in) and after the fade on hide */
+  transition: opacity var(--motion-base) var(--motion-ease), visibility 0s linear var(--motion-base);
+}
+.overlay.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--motion-base) var(--motion-ease), visibility 0s linear 0s;
+}
+.overlay-dim {
+  background: var(--color-overlay-bg);
+  backdrop-filter: var(--blur-overlay);
+}
+
+/* ===== Modal card ===== */
+.panel-modal {
+  max-width: var(--size-modal);
+  width: var(--size-overlay-content);
+  text-align: center;
+  transform: scale(0.94);
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+.overlay.visible .panel-modal { transform: scale(1); }
+.panel-modal h2 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--fs-h2);
+  color: var(--color-accent);
+  text-shadow: var(--glow-accent);
+}
+.panel-modal > p {
+  margin: 0 0 var(--space-14);
+  font-size: var(--fs-body);
+  color: var(--color-text-dim);
+  line-height: var(--lh-body);
+}
+.modal-stats {
+  margin-bottom: var(--space-16);
+  font-size: var(--fs-small);
+  color: var(--color-text);
+}
+.modal-stats span { color: var(--color-accent); font-weight: bold; }
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+/* ===== Button grid: the Program Rover controls ===== */
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+.span-full { grid-column: 1 / -1; }

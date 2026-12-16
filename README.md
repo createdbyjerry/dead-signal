@@ -1,270 +1,105 @@
-# 📡 Dead Signal
+# Dead Signal
 
-A browser game prototype about programming a Mars rover under a transmission delay, plus **Forge Core**, the small design system it's built on.
+A browser game about programming a Mars rover under a transmission delay, plus Forge Core, the small design system it's built on.
 
-A power failure at the main communications tower has cut off the Mars network. Because of the orbital delay, you can't drive the rover live: you queue up to 10 commands (forward, turn left, turn right), broadcast the batch, and watch it play out. Reach the offline tower without hitting a hazard and the signal comes back.
+[![CI](https://github.com/createdbyjerry/dead-signal/actions/workflows/ci.yml/badge.svg)](https://github.com/createdbyjerry/dead-signal/actions/workflows/ci.yml)
+[![Pages](https://github.com/createdbyjerry/dead-signal/actions/workflows/pages.yml/badge.svg)](https://createdbyjerry.github.io/dead-signal/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-| | Link |
-|---|---|
-| ▶ Play | `https://<your-username>.github.io/<repo-name>/` |
-| 🛰️ Design system | `https://<your-username>.github.io/<repo-name>/design-system.html` |
+![Dead Signal screenshot: level 1 mid-run, with the rover trailing cable toward the tower and six commands queued](docs/screenshot.png)
 
-> Replace `<your-username>` and `<repo-name>` once GitHub Pages is turned on (see [Deploying](#deploying-to-github-pages)).
+**Live demo:** https://createdbyjerry.github.io/dead-signal/
+**Design system:** https://createdbyjerry.github.io/dead-signal/design-system/
 
----
+## Features
+- **Program, then watch.** A power failure has cut the Mars network. The orbital delay means you can't drive live: queue up to 10 commands (forward, turn left, turn right), press **Execute**, and watch the rover run the batch.
+- **Every move leaves cable.** The rover lays wire behind it on its way to the dead tower. Reach the tower and the beacon lights up; hit a hazard or the grid edge and the run fails.
+- **Two levels, unlocked in order.** Level 2 is a zig-zag through two walls. Remove a single command with ✕, wipe the queue with **Clear Queue**, or put the rover back with **Reset Rover**.
+- **Isometric 3D board.** Drag to orbit the camera, **Reset View** to snap back. Every colour in the scene, from the sky dome to the sparks on the broken power source, comes from the design tokens.
+- **Playable anywhere.** Works with keyboard alone, fits a 360px screen, and drops decorative motion when the reader prefers reduced motion.
+- **Living design system.** `/design-system/` renders every token straight from `tokens/tokens.json` and shows each component with the game's own classes.
 
-## Contents
+## Quick start
+    git clone https://github.com/createdbyjerry/dead-signal.git
+    cd dead-signal
+    npm start        # http://localhost:8080
 
-- [How to play](#how-to-play)
-- [Project structure](#project-structure)
-- [Running locally](#running-locally)
-- [Design tokens](#design-tokens)
-- [Design system page](#design-system-page)
-- [Deploying to GitHub Pages](#deploying-to-github-pages)
-- [3D assets](#3d-assets)
-- [Adding a level](#adding-a-level)
-- [Tech notes](#tech-notes)
-
----
-
-## How to play
-
-1. Press **Start** and pick a level.
-2. Queue commands with **Turn Left**, **Turn Right** and **Move Forward**. The queue holds 10.
-3. Remove a command with ✕, or wipe the list with **Clear Queue**.
-4. Press **Execute** to send the batch. The rover runs every command in order.
-5. Hit a hazard or the edge of the grid and the run fails. Reach the tower and the signal is restored.
-6. Click and drag the scene to rotate the camera; **Reset View** snaps it back.
-
-Levels unlock in order. There are two right now.
-
----
-
-## Project structure
-
-```
-dead-signal/
-├── index.html                 # The game
-├── design-system.html         # Forge Core design system (tokens + components)
-├── tokens/
-│   └── tokens.json            # ⭐ Source of truth for every token
-├── scripts/
-│   └── build-tokens.js        # tokens.json → assets/css/tokens.css
-├── assets/
-│   ├── css/
-│   │   ├── tokens.css         # GENERATED — do not edit by hand
-│   │   ├── main.css           # Components and layout (game + design system)
-│   │   └── design-system.css  # Styles used only by design-system.html
-│   ├── js/
-│   │   ├── panel-corners.js   # Adds corner ornaments to every .panel (shared)
-│   │   ├── game.js            # Three.js scene + gameplay
-│   │   └── design-system.js   # Renders token tables on the design system page
-│   ├── models/                # .glb models (rover, tower, tiles, wires, power parts)
-│   └── images/
-│       ├── forge-core-button-container-edge.png   # Primary button corner piece
-│       └── forge-core-container-edge.png          # Panel corner piece
-├── .github/workflows/
-│   └── tokens.yml             # CI: fails if tokens.css is out of date
-├── .nojekyll                  # Tells GitHub Pages to serve files as-is
-├── package.json               # npm scripts (no dependencies)
-└── README.md
-```
-
-**Load order matters.** Both pages load `tokens.css` before `main.css`, and `panel-corners.js` before the page script.
-
----
-
-## Running locally
-
-You need [Node.js](https://nodejs.org/) 16 or newer. There are no npm dependencies to install.
-
-```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
-npm start
-```
-
-`npm start` serves the folder at `http://localhost:8080` using `http-server` through `npx` (downloaded on first run).
-
-Any static server works instead, for example:
-
-```bash
-python3 -m http.server 8080
-```
-
-Use a server rather than double-clicking `index.html`. The design system page loads `tokens/tokens.json` with `fetch()`, which browsers block on `file://` URLs.
-
-### npm scripts
-
-| Command | What it does |
-|---|---|
-| `npm run build:tokens` | Regenerates `assets/css/tokens.css` from `tokens/tokens.json` |
-| `npm run check:tokens` | Exits with an error if `tokens.css` doesn't match `tokens.json` (used by CI) |
-| `npm start` | Serves the site locally on port 8080 |
-
----
+Open `/` for the game and `/design-system/` for the design system. Use a server rather than opening the files directly: browsers block ES modules and the token fetch on `file://`.
 
 ## Design tokens
+Edit `tokens/tokens.json`, run `npm run tokens:build`, commit both files.
+CI fails if `tokens.css` is stale. `npm run tokens:watch` rebuilds on every save.
 
-Every color (UI **and** 3D scene), font size, spacing value, shadow and corner ornament lives in `tokens/tokens.json`. Nothing else in the repo hard-codes a color.
+136 tokens in ten groups: palette (`c-`), semantic colours (`color-`, buttons included), 3D scene (`scene-`), typography (`font-`, `fs-`, `lh-`, `ls-`), spacing (`space-`), radius (`radius-`), shadow and effects (`shadow-`, `glow-`, `blur-`), layout (`z-`, `bp-`, `size-`), motion (`motion-`) and images (`img-`). `{name}` references compile to `var(--name)` and work inside larger values, such as `rgba({c-rock-rgb}, 0.85)`. `space-N` is N pixels. Three media blocks shrink the sidebar below 760px, shrink the design system heading below 860px, and set every `motion-` duration to 0s for `prefers-reduced-motion`.
 
+The 3D scene can't use CSS directly, so `assets/js/main.js` reads the `scene-` tokens with `getComputedStyle` at startup. The `img-` tokens hold `url()` values relative to `assets/css/`, so only use them from stylesheets in that folder.
+
+## Project structure
 ```
-tokens/tokens.json ──(npm run build:tokens)──▶ assets/css/tokens.css ──▶ main.css
-                                                                     └──▶ game.js (reads scene colors via getComputedStyle)
-```
-
-### Changing a token
-
-1. Edit the value in `tokens/tokens.json`.
-2. Run `npm run build:tokens`.
-3. Commit **both** `tokens.json` and the regenerated `tokens.css`.
-
-GitHub Pages serves files directly and doesn't run a build step, which is why the generated `tokens.css` is committed. The **Tokens check** GitHub Action fails if you forget step 2.
-
-### File format
-
-```jsonc
-{
-  "groups": [
-    {
-      "id": "semantic",                                   // used for the design system page anchor
-      "title": "1c. Semantic colors (use these in components)",  // becomes the CSS comment
-      "tokens": {
-        "accent":      { "value": "{c-signal}", "type": "color" },
-        "error-bg":    { "value": "rgba({c-rock-rgb}, 0.85)", "type": "color" },
-        "c-signal":    { "value": "#fcf696", "type": "color", "description": "Signal yellow" }
-      }
-    }
-  ],
-  "media": [
-    {
-      "id": "mobile",
-      "query": "(max-width: 760px)",
-      "tokens": { "sidebar-width": { "value": "50vw" } }   // overrides an existing token
-    }
-  ]
-}
-```
-
-| Field | Notes |
-|---|---|
-| token name (key) | Lowercase letters, digits and dashes. Becomes `--name` in CSS. Must be unique. |
-| `value` | Any valid CSS value, as a string. |
-| `{other-token}` | A reference. Becomes `var(--other-token)`. Works inside larger values: `rgba({c-rock-rgb}, 0.85)`. |
-| `type` | Only used by the design system page to pick a preview: `color`, `rgb`, `dimension`, `font-size`, `font-family`, `letter-spacing`, `shadow`, `text-shadow`, `filter`, `image`, `number`. |
-| `description` | Optional. Shown on the design system page. |
-| `media` | Token overrides inside a media query. Can only override tokens that already exist. |
-
-The build script fails with a clear message on duplicate names, unknown references, self-references, or media overrides of tokens that don't exist.
-
-### Token groups
-
-| Group | Prefix | Used by |
-|---|---|---|
-| UI palette | `c-` | Raw values. Feed the semantic tokens. |
-| 3D scene palette | `scene-` | `game.js`: sky, ground, mountains, lights, sparks |
-| Semantic colors | `bg`, `text`, `accent`, … | Components |
-| Buttons | `btn-` | `.btn-primary`, `.btn-secondary` |
-| Containers | `panel-`, `sidebar-` | `.panel`, `.sidebar` |
-| Effects | `shadow-`, `glow-`, `blur-` | Panels, toast, headings |
-| Typography | `font-`, `fs-`, `ls-` | Everything |
-| Spacing / radius / z-index | `space-`, `radius-`, `z-` | Everything |
-
-### Image paths in tokens
-
-`url()` values in tokens are written **relative to `assets/css/`** (for example `url('../images/forge-core-container-edge.png')`), because that's where `tokens.css` lives.
-
-Only use image tokens from stylesheets inside `assets/css/`. Browsers resolve a relative URL inside a CSS variable from the place the variable is *used*, so setting `background-image: var(--panel-corner-image)` in an inline `style=""` attribute or a stylesheet in a different folder will point at the wrong file.
-
----
-
-## Design system page
-
-`design-system.html` documents Forge Core:
-
-- **Token tables** are generated from `tokens/tokens.json` at load time, with live previews driven by the real CSS variables. Each row shows the raw value and, for references, what it resolves to.
-- **Component demos** (buttons, panels, modal card, queue items, toast) use the exact same classes as the game, so the page doubles as a visual regression check.
-
-### Component rules
-
-| Component | Classes | Rule |
-|---|---|---|
-| Button | `.btn` + `.btn-primary` or `.btn-secondary` | One primary per context. `.btn-lg` is the only size modifier. |
-| Panel | `.panel` | The one surface. Corners added automatically; opt out with `.panel-no-corners`. |
-| Panel title | `.panel-title` | Small uppercase label above a panel section. |
-| Modal card | `.panel.panel-modal` inside `.overlay.overlay-dim` | Toggle `.visible` on the overlay. |
-| Queue item | `.queue-item`, `.queue-item.active` | `.active` marks the command currently running. |
-| Toast | `.panel.panel-no-corners.toast` | Toggle `.visible`; add `.error` for failures. |
-
-If you add a panel to the page after load, call `window.ForgeCore.addPanelCorners(container)` to decorate it.
-
----
-
-## Deploying to GitHub Pages
-
-The site is plain static files, so no build step runs on GitHub.
-
-1. Create a new repository on GitHub and upload the contents of this folder to the root of the `main` branch (or push with git).
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-4. Choose **Branch: `main`** and folder **`/ (root)`**, then **Save**.
-5. After a minute or two the site is live at `https://<your-username>.github.io/<repo-name>/`.
-
-The `.nojekyll` file stops GitHub from running Jekyll over the repo, so every file is served exactly as committed.
-
-All paths in the project are relative, so the site works at a project URL (`/<repo-name>/`) without changes.
-
----
-
-## 3D assets
-
-The `.glb` models live in `assets/models/` and are served by GitHub Pages with the rest of the site. The base path is set once near the top of `assets/js/game.js`:
-
-```js
-const MODEL_BASE = 'assets/models/';
+dead-signal/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml                CI: npm run tokens:check on pushes to main and pull requests
+│       └── pages.yml             Deploys main to GitHub Pages
+├── assets/
+│   ├── css/
+│   │   ├── tokens.css            Generated from tokens/tokens.json. Don't edit
+│   │   ├── base.css              Reset, page defaults, focus ring
+│   │   ├── components.css        Buttons, panel, queue item, toast, overlay, modal
+│   │   ├── app.css               Game layout: 3D view, sidebar, title screen, level select
+│   │   └── design-system.css     Design system page layout
+│   ├── images/
+│   │   ├── favicon.svg
+│   │   ├── forge-core-button-container-edge.png   Primary button corner ornament
+│   │   └── forge-core-container-edge.png          Panel corner ornament
+│   ├── js/
+│   │   ├── main.js               Game entry: levels, Three.js scene, command queue
+│   │   ├── panel-corners.js      Adds the corner ornaments to every .panel
+│   │   └── design-system.js      Design system entry: renders tokens from tokens/tokens.json
+│   └── models/
+│       ├── battery-container-box.glb
+│       ├── block-cube-1.glb      Hazard: rust
+│       ├── block-cube-2.glb      Hazard: slate
+│       ├── block-cube-3.glb      Hazard: crimson
+│       ├── broken-power-source.glb
+│       ├── main-cube.glb         Ground tile
+│       ├── rover.glb
+│       ├── tower.glb
+│       ├── wire-forward.glb
+│       ├── wire-left-turn.glb
+│       └── wire-right-turn.glb
+├── design-system/
+│   └── index.html                The design system
+├── docs/
+│   ├── og-image.png              Link preview, 1200×630
+│   └── screenshot.png            README screenshot, 1600×900
+├── scripts/
+│   └── build-tokens.mjs          Token compiler (--check, --watch), zero dependencies
+├── tokens/
+│   └── tokens.json               Design tokens: the single source of truth
+├── .editorconfig
+├── .gitignore
+├── .nojekyll
+├── .nvmrc
+├── CHANGELOG.md
+├── LICENSE
+├── README.md
+├── index.html                    The game
+└── package.json
 ```
 
-| Key | File |
-|---|---|
-| `groundTile` | `main-cube.glb` |
-| `hazard1` / `hazard2` / `hazard3` | `block-cube-1.glb` / `2` / `3` |
-| `rover` | `rover.glb` |
-| `tower` | `tower.glb` |
-| `wireForward` / `wireLeftTurn` / `wireRightTurn` | `wire-forward.glb` / `wire-left-turn.glb` / `wire-right-turn.glb` |
-| `brokenPowerSource` | `broken-power-source.glb` |
-| `batteryContainer` | `battery-container-box.glb` |
+Levels live in the `LEVELS` array in `assets/js/main.js`. Each has a `size`, a `start` and `end` tile, and `hazards` built with `H(x, z, RUST | SLATE | CRIMSON)` or `wall(z, x0, x1)`. The tower sits on `end`, the broken power source on the tile north of it, and the battery prop one tile west of `start`. The level select and the "Level X of Y" label update on their own.
 
-If a model fails to load, the game logs the error and substitutes an empty group so the rest of the scene still renders.
+## Deploy
+Pushing to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`.
 
-Three.js **r128** and its `GLTFLoader` and `OrbitControls` examples load from cdnjs and jsDelivr.
+## Tech stack
+Plain HTML, CSS and JavaScript (ES modules, no framework, no bundler). [Three.js](https://threejs.org/) 0.187.0 through an importmap from jsDelivr, with GLTFLoader and OrbitControls from `three/addons/`. Node 24 (see `.nvmrc`) only to build tokens and run the local server.
 
----
+## Credits
+- [Three.js](https://threejs.org/) (MIT), served by [jsDelivr](https://www.jsdelivr.com/).
+- Courier New, the system monospace font.
+- 3D models, corner ornaments and game design by Jerry Borunda.
 
-## Adding a level
-
-Levels live in the `LEVELS` array in `assets/js/game.js`:
-
-```js
-{
-  name: 'Level 3',
-  size: 8,                    // grid is size × size
-  start: { x: 0, z: 0 },      // rover landing pad
-  end: { x: 7, z: 7 },        // tower; the broken power source sits on the tile north of it
-  hazards: [
-    H(3, 1, RUST),            // single hazard at column 3, row 1
-    ...wall(4, 0, 5),         // a row of hazards along row 4, columns 0–5
-  ],
-}
-```
-
-Hazard types are `RUST`, `SLATE` and `CRIMSON`; each maps to one of the three hazard models. The level select and "Level X of Y" label update automatically.
-
-Keep `start.x - 1` in mind: the battery container prop is placed one tile west of the start.
-
----
-
-## Tech notes
-
-- No framework and no bundler: plain HTML, CSS and JavaScript.
-- The camera is orthographic and shifted right so the board centers in the space beside the sidebar. The shift is recalculated on resize.
-- Every color in the 3D scene is read from CSS custom properties at startup, so re-theming the scene only means editing `tokens.json`.
+## License
+Code: [MIT](LICENSE). Art, 3D models and images: © Jerry Borunda, all rights reserved.

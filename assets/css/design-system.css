@@ -1,59 +1,56 @@
-/* ==========================================================================
-   Design system page only. Built from the same tokens as the game;
-   no new colors are introduced here.
-   ========================================================================== */
+/* design-system.css
+   Layout for the design system page only. Built from the same tokens as the game;
+   no new values are introduced here. Image tokens are applied from this folder so their
+   relative url() resolves from assets/css/. */
 
-/* The game locks the viewport; this page scrolls. */
-html, body { height: auto; overflow: auto; }
 body.ds {
   min-height: 100vh;
-  background: radial-gradient(ellipse at 70% 0%, var(--c-mars-sky-glow) 0%, var(--bg) 60%) fixed;
-  line-height: 1.5;
+  background: radial-gradient(ellipse at 70% 0%, var(--color-bg-glow) 0%, var(--color-bg) 60%) fixed;
+  line-height: var(--lh-body);
 }
 
-code {
+.ds code {
   font-family: var(--font-mono);
-  color: var(--accent);
+  color: var(--color-accent);
   font-size: 0.95em;
+  overflow-wrap: anywhere;
 }
-
-a { color: var(--accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ds a { color: var(--color-accent); }
 
 .ds-skip {
   position: absolute;
-  left: var(--space-2);
-  top: -40px;
+  left: var(--space-8);
+  top: calc(var(--space-40) * -1);
   z-index: var(--z-modal);
-  padding: var(--space-2);
-  background: var(--panel-bg);
+  padding: var(--space-8);
+  background: var(--color-panel-bg);
 }
-.ds-skip:focus { top: var(--space-2); }
+.ds-skip:focus { top: var(--space-8); }
 
-/* ---- Nav: the game's sidebar, repurposed */
+/* ---- Nav: the game's sidebar panel, repurposed */
 .ds-nav {
   position: fixed;
-  top: var(--sidebar-margin);
-  bottom: var(--sidebar-margin);
-  left: var(--sidebar-margin);
-  width: 260px;
+  top: var(--space-sidebar);
+  bottom: var(--space-sidebar);
+  left: var(--space-sidebar);
+  width: var(--size-ds-nav);
   z-index: var(--z-panel);
   display: flex;
   flex-direction: column;
-  gap: var(--sidebar-gap);
+  gap: var(--space-sidebar-gap);
   overflow-y: auto;
 }
 .ds-brand {
   margin: 0;
   font-size: var(--fs-h1);
   letter-spacing: var(--ls-heading);
-  color: var(--accent);
+  color: var(--color-accent);
   text-shadow: var(--glow-accent);
 }
 .ds-brand-sub {
-  margin: 6px 0 0;
+  margin: var(--space-6) 0 0;
   font-size: var(--fs-small);
-  color: var(--text-dim);
+  color: var(--color-text-dim);
 }
 .ds-nav-list {
   list-style: none;
@@ -62,217 +59,207 @@ a { color: var(--accent); }
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-4);
 }
 .ds-nav-list a {
   display: block;
-  padding: 5px 8px;
+  padding: var(--space-5) var(--space-8);
   font-size: var(--fs-small);
-  color: var(--text);
+  color: var(--color-text);
   text-decoration: none;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
 }
 .ds-nav-list a:hover {
-  background: var(--surface-tint);
-  border-color: var(--border-neutral);
-  color: var(--accent);
+  background: var(--color-surface-tint);
+  border-color: var(--color-border);
+  color: var(--color-accent);
 }
-.ds-nav-actions { display: flex; flex-direction: column; gap: var(--space-2); }
-.ds-link-btn { display: block; text-align: center; text-decoration: none; }
+.ds-nav-actions { display: flex; flex-direction: column; gap: var(--space-8); }
+.ds .ds-link-btn { display: block; text-align: center; text-decoration: none; }
+.ds .ds-link-btn.btn-primary { color: var(--color-btn-primary-text); }
+.ds .ds-link-btn.btn-primary:hover { color: var(--color-btn-primary-text-hover); }
+.ds .ds-link-btn.btn-secondary { color: var(--color-btn-secondary-text); }
+.ds .ds-link-btn.btn-secondary:hover { color: var(--color-btn-secondary-hover); }
 
 /* ---- Main column */
 .ds-main {
-  margin-left: calc(260px + var(--sidebar-margin) * 2);
-  padding: 48px 40px 80px 0;
-  max-width: 1100px;
+  margin-left: calc(var(--size-ds-nav) + var(--space-sidebar) * 2);
+  padding: var(--space-48) var(--space-40) var(--space-80) 0;
+  max-width: var(--size-ds-main);
 }
-
-.ds-intro { max-width: 68ch; margin-bottom: 40px; }
+.ds-intro { max-width: 68ch; margin-bottom: var(--space-40); }
 .ds-display {
-  margin: 0 0 var(--space-5);
-  font-size: var(--fs-display);
-  line-height: 1.15;
+  margin: 0 0 var(--space-16);
+  font-size: var(--fs-ds-display);
+  line-height: var(--lh-tight);
   letter-spacing: var(--ls-heading);
-  color: var(--accent);
+  color: var(--color-accent);
   text-shadow: var(--glow-accent);
+  overflow-wrap: anywhere;
 }
-.ds-intro p { margin: 0; font-size: var(--fs-body); color: var(--text-dim); line-height: 1.7; }
+.ds-intro p { margin: 0; font-size: var(--fs-body); color: var(--color-text-dim); line-height: var(--lh-loose); }
 
-.ds-status { font-size: var(--fs-small); color: var(--text-dim); }
+.ds-status { font-size: var(--fs-small); color: var(--color-text-dim); }
 .ds-status.is-error {
-  padding: var(--space-3) var(--space-4);
-  background: var(--error-bg);
-  border: 1px solid var(--error-border);
-  color: var(--text);
+  padding: var(--space-10) var(--space-14);
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  color: var(--color-text);
 }
 .ds-status:empty { display: none; }
 
 .ds-section {
-  padding-top: 32px;
-  margin-top: 32px;
-  border-top: 1px solid var(--border-neutral);
-  scroll-margin-top: 16px;
+  padding-top: var(--space-32);
+  margin-top: var(--space-32);
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: var(--space-16);
 }
 .ds-section-title {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-8);
   font-size: var(--fs-h2);
-  color: var(--accent);
+  color: var(--color-accent);
 }
 .ds-lede {
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-20);
   max-width: 68ch;
   font-size: var(--fs-body);
-  color: var(--text-dim);
+  color: var(--color-text-dim);
 }
 .ds-sub {
-  margin: 28px 0 var(--space-3);
+  margin: var(--space-28) 0 var(--space-10);
   font-size: var(--fs-h3);
   letter-spacing: var(--ls-label);
-  color: var(--text-dim);
+  color: var(--color-text-dim);
   text-transform: uppercase;
 }
 
 /* ---- Token tables */
+.ds-token-table-wrap { overflow-x: auto; }
 .ds-token-table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--fs-small);
 }
-.ds-token-table-wrap { overflow-x: auto; }
 .ds-token-table th {
   text-align: left;
   font-weight: normal;
   font-size: var(--fs-tiny);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  color: var(--text-dim);
-  padding: 0 var(--space-3) var(--space-2) 0;
-  border-bottom: 1px solid var(--border-neutral);
+  color: var(--color-text-dim);
+  padding: 0 var(--space-10) var(--space-8) 0;
+  border-bottom: 1px solid var(--color-border);
 }
 .ds-token-table td {
-  padding: var(--space-3) var(--space-3) var(--space-3) 0;
-  border-bottom: 1px solid var(--surface-tint);
+  padding: var(--space-10) var(--space-10) var(--space-10) 0;
+  border-bottom: 1px solid var(--color-surface-tint);
   vertical-align: middle;
 }
-.ds-token-table td:first-child { width: 120px; }
-.ds-token-name { color: var(--accent); white-space: nowrap; }
-.ds-token-value { color: var(--text); word-break: break-word; }
-.ds-token-resolved { display: block; color: var(--text-dim); font-size: var(--fs-tiny); }
-.ds-token-desc { color: var(--text-dim); }
+.ds-token-table td:first-child { width: var(--size-ds-preview); }
+.ds-token-name { color: var(--color-accent); white-space: nowrap; }
+.ds-token-value { color: var(--color-text); word-break: break-word; }
+.ds-token-resolved { display: block; color: var(--color-text-dim); font-size: var(--fs-tiny); }
+.ds-token-desc { color: var(--color-text-dim); }
 
 /* Previews */
 .ds-swatch {
-  width: 96px;
-  height: 40px;
-  border: 1px solid var(--border-neutral);
+  position: relative;
+  width: var(--size-ds-swatch-w);
+  height: var(--size-ds-swatch-h);
+  border: 1px solid var(--color-border);
   /* checkerboard so translucent colors read as translucent */
   background-image:
-    linear-gradient(45deg, rgba(var(--c-white-rgb), 0.08) 25%, transparent 25%, transparent 75%, rgba(var(--c-white-rgb), 0.08) 75%),
-    linear-gradient(45deg, rgba(var(--c-white-rgb), 0.08) 25%, transparent 25%, transparent 75%, rgba(var(--c-white-rgb), 0.08) 75%);
-  background-size: 12px 12px;
-  background-position: 0 0, 6px 6px;
-  position: relative;
+    linear-gradient(45deg, var(--color-checker) 25%, transparent 25%, transparent 75%, var(--color-checker) 75%),
+    linear-gradient(45deg, var(--color-checker) 25%, transparent 25%, transparent 75%, var(--color-checker) 75%);
+  background-size: var(--size-ds-checker) var(--size-ds-checker);
+  background-position: 0 0, calc(var(--size-ds-checker) / 2) calc(var(--size-ds-checker) / 2);
 }
 .ds-swatch > span { position: absolute; inset: 0; }
-.ds-bar { height: 10px; background: var(--accent); min-width: 1px; max-width: 110px; }
+.ds-bar { height: var(--size-ds-bar-h); background: var(--color-accent); min-width: 1px; max-width: var(--size-ds-bar-max); }
 .ds-radius-box {
-  width: 56px;
-  height: 36px;
-  border: 1px solid var(--accent);
-  background: var(--surface-tint);
+  width: var(--size-ds-radius-w);
+  height: var(--size-ds-radius-h);
+  border: 1px solid var(--color-accent);
+  background: var(--color-surface-tint);
 }
 .ds-shadow-box {
-  width: 96px;
-  height: 40px;
-  background: var(--panel-bg);
-  border: 1px solid var(--border-neutral);
+  width: var(--size-ds-swatch-w);
+  height: var(--size-ds-swatch-h);
+  background: var(--color-panel-bg);
+  border: 1px solid var(--color-border);
 }
 .ds-image-box {
-  width: 96px;
-  height: 48px;
-  background-color: var(--panel-bg);
+  width: var(--size-ds-swatch-w);
+  height: var(--size-ds-image-h);
+  background-color: var(--color-panel-bg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  border: 1px solid var(--border-neutral);
+  border: 1px solid var(--color-border);
 }
-/* Image tokens are applied from this stylesheet (not inline styles) so the
-   relative url() in tokens.css resolves from assets/css/ — see README. */
-.ds-image--btn-corner-image { background-image: var(--btn-corner-image); }
-.ds-image--panel-corner-image { background-image: var(--panel-corner-image); }
-.ds-type-sample { color: var(--text); white-space: nowrap; }
-.ds-glow-sample { color: var(--accent); font-weight: bold; }
-.ds-muted { color: var(--text-dim); font-size: var(--fs-tiny); }
+.ds-image--img-btn-corner { background-image: var(--img-btn-corner); }
+.ds-image--img-panel-corner { background-image: var(--img-panel-corner); }
+.ds-type-sample { color: var(--color-text); white-space: nowrap; }
+.ds-glow-sample { color: var(--color-accent); font-weight: bold; }
+.ds-muted { color: var(--color-text-dim); font-size: var(--fs-tiny); }
 
 /* ---- Component demos */
 .ds-demo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--size-ds-demo-min), 100%), 1fr));
+  gap: var(--space-20);
 }
-.ds-demo { margin: 0; }
+.ds-demo { margin: 0; min-width: 0; }
 .ds-demo figcaption {
-  margin-top: var(--space-2);
+  margin-top: var(--space-8);
   font-size: var(--fs-tiny);
-  color: var(--text-dim);
+  color: var(--color-text-dim);
 }
-.ds-demo figcaption code { margin-right: 6px; }
+.ds-demo figcaption code { margin-right: var(--space-6); }
 .ds-demo-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
-  min-height: 120px;
-  padding: var(--space-6);
-  background: rgba(var(--c-night-rgb), 0.5);
-  border: 1px dashed var(--border-neutral);
+  gap: var(--space-10);
+  min-height: var(--size-ds-stage);
+  padding: var(--space-20);
+  background: var(--color-stage-bg);
+  border: 1px dashed var(--color-border);
 }
-.ds-demo-tall { min-height: 220px; }
+.ds-demo-tall { min-height: var(--size-ds-stage-tall); }
 .ds-demo-wide { justify-content: flex-start; }
 .ds-demo-stack { flex-direction: column; }
-.ds-fixed-width { width: 280px; max-width: 100%; }
-.ds-panel-copy { margin: 0; font-size: var(--fs-body); color: var(--text-dim); }
-
+.ds-demo-row { flex-wrap: wrap; }
+.ds-fixed-width { width: var(--size-ds-demo-fixed); max-width: 100%; }
+.ds-panel-copy { margin: 0; font-size: var(--fs-body); color: var(--color-text-dim); }
 .ds-queue {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-4);
 }
 
-/* Freeze components that are animated / fixed in the game */
+/* Freeze components that are animated or fixed in the game */
 .panel-modal.ds-modal-static { transform: none; width: 100%; }
-.toast.ds-toast-static {
-  position: static;
-  transform: none;
-  max-width: 100%;
-  white-space: normal;
-  text-align: center;
-}
+.toast.ds-toast-static { max-width: 100%; text-align: center; }
 
 .ds-footer {
-  margin-top: 56px;
+  margin-top: var(--space-56);
   font-size: var(--fs-tiny);
-  color: var(--text-dim);
+  color: var(--color-text-dim);
 }
 
-/* ---- Small screens: nav becomes a top panel */
+/* Small screens: nav becomes a top panel. 860px = --bp-ds-stacked. */
 @media (max-width: 860px) {
   .ds-nav {
     position: relative;
     inset: auto;
     width: auto;
-    margin: var(--sidebar-margin);
+    margin: var(--space-sidebar);
   }
   .ds-nav-list { flex-direction: row; flex-wrap: wrap; }
-  .ds-main { margin-left: 0; padding: 24px var(--sidebar-margin) 64px; }
-  .ds-display { font-size: 1.6rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-  html { scroll-behavior: auto; }
+  .ds-main { margin-left: 0; padding: var(--space-24) var(--space-sidebar) var(--space-64); }
 }
